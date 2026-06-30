@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <style>
+        body { background: #f8f7f4; font-family: system-ui, sans-serif; }
+        .topbar { background: #fff; border-bottom: 0.5px solid #e5e3dc; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; }
+        .topbar-title { font-size: 15px; font-weight: 500; color: #1a1a1a; display: flex; align-items: center; gap: 8px; }
+        .topbar-nav a { font-size: 13px; color: #888; text-decoration: none; margin-left: 20px; }
+        .topbar-nav a.active { color: #1a1a1a; font-weight: 500; border-bottom: 2px solid #534AB7; padding-bottom: 2px; }
+        .upload-zone { border: 1.5px dashed #ccc; border-radius: 12px; padding: 48px 24px; text-align: center; background: #f8f7f4; }
+        .upload-icon { font-size: 40px; color: #534AB7; }
+        .btn-purple { background: #534AB7; color: #fff; border: none; border-radius: 8px; padding: 9px 20px; font-size: 13px; font-weight: 500; cursor: pointer; }
+        .btn-purple:hover { background: #3C3489; color: #fff; }
+        .card-box { background: #fff; border: 0.5px solid #e5e3dc; border-radius: 12px; padding: 20px 24px; }
+        textarea { width: 100%; height: 80px; font-size: 13px; resize: none; border: 0.5px solid #ddd; border-radius: 8px; padding: 10px 12px; outline: none; }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="topbar">
+    <div class="topbar-title">
+        <i class="ti ti-file-cv" style="font-size:18px;color:#534AB7"></i>
+        Resume Analyzer AI
+    </div>
+    <div class="topbar-nav">
+        <a href="/" class="active">Analyze</a>
+        <a href="/history">History</a>
+    </div>
+</div>
+
+<!-- Main -->
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <!-- Upload Zone -->
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+                <div class="card-box mb-3">
+                    <div class="upload-zone mb-3">
+                        <div class="upload-icon mb-2"><i class="ti ti-upload"></i></div>
+                        <p class="fw-500 mb-1" style="font-size:16px;font-weight:500;">Upload your resume (PDF)</p>
+                        <p class="text-muted mb-3" style="font-size:13px;">AI will score your CV, find skill gaps, and suggest improvements</p>
+                        <input type="file" name="resume" accept=".pdf" class="form-control w-auto mx-auto" style="font-size:13px;">
+                    </div>
+
+                    <!-- Job Description -->
+                    <div style="background:#f8f7f4;border-radius:8px;padding:14px 16px;">
+                        <p style="font-size:13px;color:#888;margin-bottom:8px;">Or paste job description to match against (optional)</p>
+                        <textarea name="job_desc" placeholder="Paste job description here..."></textarea>
+                        <div class="text-end mt-2">
+                            <button type="submit" class="btn-purple">
+                                <i class="ti ti-robot"></i> Analyze Resume
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

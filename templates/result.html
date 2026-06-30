@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <style>
+        body { background: #f8f7f4; font-family: system-ui, sans-serif; }
+        .topbar { background: #fff; border-bottom: 0.5px solid #e5e3dc; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; }
+        .topbar-title { font-size: 15px; font-weight: 500; color: #1a1a1a; display: flex; align-items: center; gap: 8px; }
+        .topbar-nav a { font-size: 13px; color: #888; text-decoration: none; margin-left: 20px; }
+        .topbar-nav a.active { color: #1a1a1a; font-weight: 500; border-bottom: 2px solid #534AB7; padding-bottom: 2px; }
+        .card-box { background: #fff; border: 0.5px solid #e5e3dc; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+        .section-title { font-size: 11px; font-weight: 500; color: #888; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px; }
+        .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+        .metric-card { background: #f8f7f4; border-radius: 8px; padding: 14px 16px; }
+        .metric-label { font-size: 12px; color: #888; margin: 0 0 4px; }
+        .metric-value { font-size: 22px; font-weight: 500; margin: 0; }
+        .score-bar-wrap { background: #e5e3dc; border-radius: 99px; height: 10px; margin: 6px 0 14px; overflow: hidden; }
+        .score-bar-fill { height: 100%; border-radius: 99px; background: #534AB7; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .badge-green { background: #EAF3DE; color: #27500A; font-size: 11px; font-weight: 500; border-radius: 99px; padding: 3px 10px; margin: 3px 3px 3px 0; display: inline-block; }
+        .badge-red { background: #FCEBEB; color: #791F1F; font-size: 11px; font-weight: 500; border-radius: 99px; padding: 3px 10px; margin: 3px 3px 3px 0; display: inline-block; }
+        .suggest-item { border-left: 3px solid #534AB7; padding: 10px 14px; background: #EEEDFE; border-radius: 0 8px 8px 0; margin-bottom: 10px; font-size: 13px; color: #3C3489; }
+        .btn-outline-custom { background: transparent; border: 0.5px solid #ccc; border-radius: 8px; padding: 8px 16px; font-size: 13px; cursor: pointer; color: #1a1a1a; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-outline-custom:hover { background: #f0f0f0; }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="topbar">
+    <div class="topbar-title">
+        <i class="ti ti-file-cv" style="font-size:18px;color:#534AB7"></i>
+        Resume Analyzer AI
+    </div>
+    <div class="topbar-nav">
+        <a href="/" class="active">Analyze</a>
+        <a href="/history">History</a>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <!-- Top row -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <p style="font-size:16px;font-weight:500;margin:0;">Analysis Complete ✅</p>
+                    <p style="font-size:12px;color:#888;margin:0;">AI powered resume review</p>
+                </div>
+                <a href="/" class="btn-outline-custom">
+                    <i class="ti ti-refresh"></i> Analyze Again
+                </a>
+            </div>
+
+            <!-- Metric Cards -->
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <p class="metric-label">ATS Score</p>
+                    <p class="metric-value" style="color:#534AB7;">{{ score }}/100</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-label">Skills Found</p>
+                    <p class="metric-value" style="color:#3B6D11;">{{ found_skill|length }}</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-label">Skills Missing</p>
+                    <p class="metric-value" style="color:#A32D2D;">{{ missing_skill|length }}</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-label">Suggestions</p>
+                    <p class="metric-value" style="color:#534AB7;">{{ suggestion|length }}</p>
+                </div>
+            </div>
+
+            <!-- ATS Score Bar -->
+            <div class="card-box">
+                <p class="section-title">ATS Score Breakdown</p>
+                <div class="d-flex justify-content-between" style="font-size:13px;color:#888;">
+                    <span>Overall Score</span>
+                    <span style="color:#534AB7;font-weight:500;">{{ score }}%</span>
+                </div>
+                <div class="score-bar-wrap">
+                    <div class="score-bar-fill" style="width:{{ score }}%"></div>
+                </div>
+                <p style="font-size:13px;color:#555;margin:0;">{{ reason }}</p>
+            </div>
+
+            <!-- Skills -->
+            <div class="two-col">
+                <div class="card-box">
+                    <p class="section-title">Skills Found ✓</p>
+                    {% for skill in found_skill %}
+                        <span class="badge-green">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+                <div class="card-box">
+                    <p class="section-title">Skills Missing ✗</p>
+                    {% for skill in missing_skill %}
+                        <span class="badge-red">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Suggestions -->
+            <div class="card-box">
+                <p class="section-title">💡 AI Suggestions</p>
+                {% for s in suggestion %}
+                    <div class="suggest-item">{{ s }}</div>
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
